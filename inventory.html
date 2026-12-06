@@ -1,0 +1,1596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHL | Inventory Excellence Hub</title>
+
+<style>
+
+/* =========================================
+   GLOBAL DESIGN
+   ========================================= */
+
+:root {
+    --yellow: #ffcc00;
+    --red: #d40511;
+    --dark: #101216;
+    --panel: #20242c;
+    --muted: #aeb4c0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MANDATORY CINEMATIC OPENING
+   PLAYS ON EVERY PAGE RELOAD
+   ========================================= */
+
+#introScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    background: radial-gradient(
+        ellipse,
+        #39321c,
+        #101216 75%
+    );
+    animation: introExit .7s ease 2.3s forwards;
+}
+
+.intro-logo {
+    position: relative;
+    overflow: hidden;
+    background: var(--yellow);
+    color: var(--red);
+    font-size: clamp(60px, 10vw, 100px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -6px;
+    padding: 10px 50px;
+    border-radius: 6px;
+    box-shadow: 0 0 80px rgba(255,204,0,.25);
+    animation: logoReveal .8s ease both;
+}
+
+.intro-logo::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.65),
+        transparent
+    );
+    transform: skewX(-25deg);
+    animation: logoShine 1.2s ease .5s forwards;
+}
+
+#introScreen h2 {
+    margin-top: 30px;
+    font-size: clamp(18px, 4vw, 30px);
+    letter-spacing: 5px;
+    animation: entrance .8s ease .3s both;
+}
+
+#introScreen p {
+    margin-top: 15px;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    animation: entrance .8s ease .5s both;
+}
+
+.loading-track {
+    width: 240px;
+    height: 4px;
+    background: rgba(255,255,255,.1);
+    margin-top: 35px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.loading-bar {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #ffcc00,
+        #fff4b0,
+        #ffcc00
+    );
+    box-shadow: 0 0 15px #ffcc00;
+    animation: loading 2.2s ease forwards;
+}
+
+.intro-message {
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9299a6;
+}
+
+@keyframes loading {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(.75);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes logoShine {
+    to { left: 150%; }
+}
+
+@keyframes introExit {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+   ========================================= */
+
+header {
+    background: var(--yellow);
+    color: #222;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-bottom: 4px solid var(--red);
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -4px;
+    color: var(--red);
+}
+
+.brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    position: relative;
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    height: 3px;
+    width: 0;
+    background: var(--red);
+    transition: width .3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+/* =========================================
+   ANIMATED WELCOME SECTION
+   ========================================= */
+
+.hero {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    padding: 65px 8%;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(255,204,0,.18),
+            transparent 60%
+        ),
+        linear-gradient(
+            120deg,
+            #101216,
+            #292e38
+        );
+    background-size: 150% 150%;
+    animation: ambientBackground 15s ease infinite;
+}
+
+@keyframes ambientBackground {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: -150px;
+    top: -150px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255,204,0,.16),
+        transparent 70%
+    );
+    animation: ambientGlow 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ambientGlow {
+    0%, 100% {
+        transform: translate(0,0) scale(1);
+        opacity: .5;
+    }
+    50% {
+        transform: translate(-100px,80px) scale(1.3);
+        opacity: 1;
+    }
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffcc00,
+        transparent
+    );
+    box-shadow: 0 0 20px #ffcc00;
+    animation: warehouseScan 7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes warehouseScan {
+    0% {
+        top: 0;
+        opacity: 0;
+    }
+    15%, 85% {
+        opacity: .35;
+    }
+    100% {
+        top: 100%;
+        opacity: 0;
+    }
+}
+
+.warehouse-art {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    height: 100%;
+    opacity: .25;
+    pointer-events: none;
+    animation: warehouseFloat 8s ease-in-out infinite;
+}
+
+@keyframes warehouseFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.parcel {
+    animation: parcelMove 6s linear infinite;
+}
+
+.parcel-two {
+    animation: parcelMove 6s linear infinite;
+    animation-delay: -3s;
+}
+
+@keyframes parcelMove {
+    0% {
+        transform: translateX(-70px);
+        opacity: 0;
+    }
+    20%, 80% {
+        opacity: .8;
+    }
+    100% {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    animation: entrance 1s ease 2.4s both;
+}
+
+.eyebrow {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 85px);
+    line-height: 1.08;
+    margin: 24px 0;
+    letter-spacing: -2px;
+}
+
+.highlight {
+    color: var(--yellow);
+    background: linear-gradient(
+        110deg,
+        #ffcc00 20%,
+        #fff4b0 45%,
+        #ffcc00 65%
+    );
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: goldenShine 6s linear infinite;
+}
+
+@keyframes goldenShine {
+    to {
+        background-position: 250% center;
+    }
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.clock {
+    margin-top: 30px;
+    border-left: 3px solid var(--yellow);
+    padding-left: 18px;
+}
+
+#time {
+    font-size: 38px;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+#date {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* =========================================
+   OPERATIONS WORKSPACE
+   ========================================= */
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 45px 6%;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 24px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border-radius: 16px;
+    background: linear-gradient(
+        145deg,
+        #292e37,
+        #1a1d23
+    );
+    border: 1px solid rgba(255,255,255,.09);
+    display: flex;
+    flex-direction: column;
+    transition:
+        transform .3s,
+        border-color .3s,
+        box-shadow .3s;
+    animation: entrance .8s ease 2.5s backwards;
+}
+
+.card:nth-child(2) {
+    animation-delay: 2.7s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 2.9s;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.015);
+    border-color: var(--yellow);
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.35),
+        0 0 25px rgba(255,204,0,.12);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffcc00,
+        transparent
+    );
+    animation: borderLight 5s linear infinite;
+    pointer-events: none;
+}
+
+.card:nth-child(2)::before {
+    animation-delay: 1s;
+}
+
+.card:nth-child(3)::before {
+    animation-delay: 2s;
+}
+
+@keyframes borderLight {
+    to { left: 100%; }
+}
+
+.number {
+    position: absolute;
+    right: 20px;
+    top: 12px;
+    font-size: 65px;
+    font-weight: 900;
+    color: rgba(255,255,255,.035);
+}
+
+.icon {
+    width: 68px;
+    height: 68px;
+    background: rgba(255,204,0,.1);
+    border: 1px solid rgba(255,204,0,.15);
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    animation: iconFloat 4s ease-in-out infinite;
+}
+
+.card:nth-child(2) .icon {
+    animation-delay: .5s;
+}
+
+.card:nth-child(3) .icon {
+    animation-delay: 1s;
+}
+
+@keyframes iconFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.category {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 20px 0 28px;
+    flex: 1;
+}
+
+/* =========================================
+   ANIMATED BUTTONS
+   ========================================= */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    background: var(--yellow);
+    color: #151515;
+    text-decoration: none;
+    text-align: center;
+    padding: 15px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 750;
+    transition:
+        filter .2s,
+        transform .2s;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left .6s ease;
+    pointer-events: none;
+}
+
+.btn:hover::after {
+    left: 150%;
+}
+
+.btn-green {
+    background: #217346;
+    color: white;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+nav a:focus-visible {
+    outline-color: #222;
+}
+
+/* =========================================
+   INVENTORY QUICK ACCESS AND RESOURCES
+   ========================================= */
+
+.resources {
+    margin-top: 55px;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+}
+
+.resource-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: linear-gradient(
+        145deg,
+        #252a32,
+        #1a1d23
+    );
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    transition:
+        transform .3s,
+        border-color .3s,
+        box-shadow .3s;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--yellow);
+    box-shadow: 0 8px 25px rgba(255,204,0,.08);
+}
+
+.resource-icon {
+    font-size: 28px;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,204,0,.08);
+    border-radius: 12px;
+}
+
+.resource-card h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.resource-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.arrow {
+    margin-left: auto;
+    color: var(--yellow);
+    font-size: 20px;
+    transition: transform .3s ease;
+}
+
+.resource-card:hover .arrow {
+    transform: translate(3px,-3px);
+}
+
+.resource-card[aria-disabled="true"] {
+    opacity: .75;
+}
+
+/* =========================================
+   DAILY INVENTORY TIP
+   ========================================= */
+
+.daily-tip {
+    margin-top: 30px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(
+        120deg,
+        rgba(255,204,0,.09),
+        rgba(255,204,0,.02)
+    );
+    border: 1px solid rgba(255,204,0,.25);
+    border-left: 4px solid var(--yellow);
+    border-radius: 12px;
+}
+
+.tip-icon {
+    font-size: 35px;
+    animation: bulbGlow 3s ease-in-out infinite;
+}
+
+@keyframes bulbGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 3px #ffcc00);
+    }
+    50% {
+        filter: drop-shadow(0 0 12px #ffcc00);
+    }
+}
+
+.daily-tip h3 {
+    color: var(--yellow);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.daily-tip p {
+    color: #d1d5db;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   TEAM VALUES AND FOOTER
+   ========================================= */
+
+.values {
+    background: var(--yellow);
+    color: #222;
+    padding: 32px 6%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 25px;
+    text-align: center;
+}
+
+.values h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.values p {
+    font-size: 13px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #9299a6;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* =========================================
+   GENERAL ANIMATIONS
+   ========================================= */
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 45px 6%;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .warehouse-art {
+        width: 85%;
+        opacity: .12;
+    }
+
+    .resource-card {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .daily-tip {
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .intro-logo {
+        padding: 10px 35px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    #introScreen {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ======================================
+     CINEMATIC OPENING SCREEN
+     ====================================== -->
+
+<div id="introScreen" aria-hidden="true">
+
+    <div class="intro-logo">
+        DHL
+    </div>
+
+    <h2>INVENTORY EXCELLENCE</h2>
+
+    <p>ONE TEAM. ONE INVENTORY.</p>
+
+    <div class="loading-track">
+        <div class="loading-bar"></div>
+    </div>
+
+    <div class="intro-message">
+        WELCOME TO YOUR WORKSPACE
+    </div>
+
+</div>
+
+<!-- ======================================
+     HEADER
+     ====================================== -->
+
+<header>
+
+    <div>
+        <div class="logo">DHL</div>
+        <div class="brand-subtitle">
+            SUPPLY CHAIN
+        </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+
+        <a href="#home">Home</a>
+
+        <a href="#systems">
+            Warehouse Systems
+        </a>
+
+        <a href="#resources">
+            Inventory Resources
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- ======================================
+     ANIMATED WELCOME SECTION
+     ====================================== -->
+
+<section class="hero" id="home">
+
+    <svg class="warehouse-art"
+         viewBox="0 0 320 300"
+         preserveAspectRatio="xMidYMid slice"
+         fill="none"
+         stroke="#ffcc00"
+         stroke-width="1.5"
+         aria-hidden="true">
+
+        <path d="M0 280L160 130L320 280
+                 M0 220L160 110L320 220
+                 M0 160L160 90L320 160
+                 M0 100L160 70L320 100
+                 M0 40L160 50L320 40"/>
+
+        <path d="M0 0V300
+                 M60 0V230
+                 M110 0V180
+                 M210 0V180
+                 M260 0V230
+                 M319 0V300
+                 M160 130V300
+                 M160 130L60 300
+                 M160 130L260 300"/>
+
+        <g fill="#ffcc00" fill-opacity=".15">
+
+            <path d="M5 105L55 95V150L5 170Z"/>
+            <path d="M65 90L105 82V130L65 145Z"/>
+            <path d="M265 95L315 105V170L265 150Z"/>
+            <path d="M215 82L255 90V145L215 130Z"/>
+            <path d="M5 175L55 155V210L5 240Z"/>
+            <path d="M265 155L315 175V240L265 210Z"/>
+
+        </g>
+
+        <g class="parcel" fill="#ffcc00">
+
+            <rect x="100"
+                  y="245"
+                  width="25"
+                  height="22"
+                  rx="2"/>
+
+            <path d="M112 245V267" stroke="#fff"/>
+
+        </g>
+
+        <g class="parcel-two" fill="#ffcc00">
+
+            <rect x="100"
+                  y="245"
+                  width="25"
+                  height="22"
+                  rx="2"/>
+
+            <path d="M112 245V267" stroke="#fff"/>
+
+        </g>
+
+    </svg>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            ONE TEAM. ONE INVENTORY.
+        </div>
+
+        <h1>
+            <span id="greeting">Welcome</span>,<br>
+            <span class="highlight">
+                Inventory Team.
+            </span>
+        </h1>
+
+        <p>
+            Every item matters. Every movement counts.<br>
+            Driving accuracy, efficiency and
+            operational excellence.
+        </p>
+
+        <div class="clock">
+
+            <div id="time"></div>
+
+            <div id="date"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<main>
+
+    <!-- ==================================
+         WAREHOUSE SYSTEMS
+         ================================== -->
+
+    <section id="systems">
+
+        <div class="section-heading">
+
+            <h2>Your Operations Workspace</h2>
+
+            <p>
+                Everything you need.
+                One central location.
+            </p>
+
+        </div>
+
+        <div class="cards">
+
+            <!-- MANHATTAN -->
+
+            <article class="card">
+
+                <div class="number">01</div>
+
+                <div class="icon">🖥️</div>
+
+                <h3>Manhattan</h3>
+
+                <div class="category">
+                    WMS PLATFORM
+                </div>
+
+                <p>
+                    Access stock enquiries, inventory
+                    transactions and location management.
+                </p>
+
+                <a class="btn"
+                   data-link="manhattan"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Launch Manhattan ↗
+
+                </a>
+
+            </article>
+
+            <!-- SWISSLOG -->
+
+            <article class="card">
+
+                <div class="number">02</div>
+
+                <div class="icon">⚙️</div>
+
+                <h3>SYNQ</h3>
+
+                <div class="category">
+                    AUTOMATION
+                </div>
+
+                <p>
+                    Access automated warehouse operations,
+                    system monitoring and stock movements.
+                </p>
+
+                <a class="btn"
+                   data-link="SYNQ"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Launch SYNQ ↗
+
+                </a>
+
+            </article>
+
+            <!-- NON-CONFORMING EXCEL -->
+
+            <article class="card">
+
+                <div class="number">03</div>
+
+                <div class="icon">📊</div>
+
+                <h3>Non-Conforming</h3>
+
+                <div class="category"
+                     style="color:#7bdfa4">
+
+                    EXCEL TRACKER
+
+                </div>
+
+                <p>
+                    Access the non-conforming stock tracker
+                    for stock discrepancies, damages
+                    and other inventory issues.
+                </p>
+
+                <a class="btn btn-green"
+                   data-link="excel"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Open Excel Tracker ↗
+
+                </a>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- ==================================
+         INVENTORY RESOURCES
+         ================================== -->
+
+    <section class="resources" id="resources">
+
+        <div class="section-heading">
+
+            <h2>Inventory Quick Access & Resources</h2>
+
+            <p>
+                Your everyday tools for smarter
+                warehouse operations.
+            </p>
+
+        </div>
+
+        <div class="resource-grid">
+
+            <!-- CYCLE COUNTING -->
+
+            <a class="resource-card"
+               data-link="cycleCount"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">📋</div>
+
+                <div>
+                    <h3>Cycle Counting</h3>
+                    <p>
+                        Count schedules and stock verification.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- SOP -->
+
+            <a class="resource-card"
+               data-link="sop"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">📚</div>
+
+                <div>
+                    <h3>SOP & Work Instructions</h3>
+                    <p>
+                        Standard procedures and process guidance.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- SHIFT HANDOVER -->
+
+            <a class="resource-card"
+               data-link="handover"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">📝</div>
+
+                <div>
+                    <h3>Shift Handover</h3>
+                    <p>
+                        Shift updates and outstanding tasks.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- SUPER USER SUPPORT -->
+
+            <a class="resource-card"
+               data-link="support"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">🎧</div>
+
+                <div>
+                    <h3>Super User Support</h3>
+                    <p>
+                        System assistance and troubleshooting.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- WAREHOUSE LOCATION GUIDE -->
+
+            <a class="resource-card"
+               data-link="locations"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">📍</div>
+
+                <div>
+                    <h3>Warehouse Location Guide</h3>
+                    <p>
+                        Storage zones and location references.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <!-- TRAINING -->
+
+            <a class="resource-card"
+               data-link="training"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="resource-icon">🎓</div>
+
+                <div>
+                    <h3>Training & Development</h3>
+                    <p>
+                        Learning materials and system guides.
+                    </p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+        </div>
+
+        <!-- INVENTORY TIP OF THE DAY -->
+
+        <div class="daily-tip">
+
+            <div class="tip-icon">💡</div>
+
+            <div>
+
+                <h3>Inventory Tip of the Day</h3>
+
+                <p id="dailyTip">
+                    Every item matters.
+                    Accuracy starts with verification.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- ======================================
+     TEAM VALUES
+     ====================================== -->
+
+<section class="values">
+
+    <div>
+        <h3>Accuracy</h3>
+        <p>Every item matters.</p>
+    </div>
+
+    <div>
+        <h3>Efficiency</h3>
+        <p>Every second counts.</p>
+    </div>
+
+    <div>
+        <h3>Teamwork</h3>
+        <p>Stronger together.</p>
+    </div>
+
+</section>
+
+<!-- ======================================
+     FOOTER
+     ====================================== -->
+
+<footer>
+
+    <strong>
+        DHL | Inventory Excellence Hub
+    </strong>
+
+    <br>
+
+    Designed & Developed by Inventory Super User
+
+    <br>
+
+    Inventory Department · Internal Use Only
+
+    <br>
+
+    &copy; <span id="year"></span>
+
+</footer>
+
+<script>
+
+// =========================================
+// CONFIGURE YOUR INTERNAL SYSTEM LINKS HERE
+// =========================================
+
+const links = {
+
+    manhattan: "",
+    SYNQ: "https://www.youtube.com/",
+    excel: "",
+
+    cycleCount: "",
+    sop: "",
+    handover: "",
+    support: "",
+    locations: "",
+    training: ""
+
+};
+
+// =========================================
+// CONNECT DASHBOARD LINKS
+// =========================================
+
+document.querySelectorAll("[data-link]").forEach(button => {
+
+    const url = links[button.dataset.link];
+
+    if (url && url.trim()) {
+
+        button.href = url;
+
+    } else {
+
+        button.setAttribute("aria-disabled", "true");
+
+        button.addEventListener("click", event => {
+
+            event.preventDefault();
+
+            alert(
+                "This resource is not configured yet. " +
+                "Please contact the Inventory Super User."
+            );
+
+        });
+
+    }
+
+});
+
+// =========================================
+// LIVE CLOCK AND AUTOMATIC GREETING
+// =========================================
+
+function updateDashboard() {
+
+    const now = new Date();
+
+    const hour = now.getHours();
+
+    let greeting = "Good evening";
+
+    if (hour < 12) {
+
+        greeting = "Good morning";
+
+    } else if (hour < 18) {
+
+        greeting = "Good afternoon";
+
+    }
+
+    document.getElementById("greeting").textContent =
+        greeting;
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString("en-GB");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("en-GB", {
+
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+
+        });
+
+    document.getElementById("year").textContent =
+        now.getFullYear();
+
+}
+
+updateDashboard();
+
+setInterval(updateDashboard, 1000);
+
+// =========================================
+// DAILY INVENTORY TIPS
+// =========================================
+
+const inventoryTips = [
+
+    "Always verify physical stock and system quantity before making inventory adjustments.",
+
+    "Accurate stock records are the foundation of efficient warehouse operations.",
+
+    "Always scan the correct barcode and verify the storage location.",
+
+    "Report stock discrepancies promptly using the approved process.",
+
+    "Follow approved procedures when handling non-conforming stock.",
+
+    "A clear shift handover helps prevent repeated work and operational delays.",
+
+    "Never adjust inventory without the required verification and authorisation.",
+
+    "Keep warehouse locations organised, labelled and accessible.",
+
+    "Complete cycle counts accurately and follow the approved counting procedure.",
+
+    "Good communication between inventory and operations improves stock accuracy.",
+
+    "Always verify the product, quantity and location before confirming a stock movement.",
+
+    "Follow standard operating procedures to maintain consistent inventory accuracy.",
+
+    "Take ownership of inventory accuracy in every transaction.",
+
+    "Quality and safety should always come before speed.",
+
+    "Small improvements every day create better warehouse performance."
+
+];
+
+function updateDailyTip() {
+
+    const today = new Date();
+
+    const dayNumber = Math.floor(
+
+        Date.UTC(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate()
+        ) / 86400000
+
+    );
+
+    document.getElementById("dailyTip").textContent =
+        inventoryTips[dayNumber % inventoryTips.length];
+
+}
+
+updateDailyTip();
+
+setInterval(updateDailyTip, 60000);
+
+// =========================================
+// CINEMATIC OPENING CLEANUP
+// =========================================
+
+// The opening is controlled by CSS.
+// It automatically plays on every reload.
+// No session storage or local storage required.
+
+const introScreen =
+    document.getElementById("introScreen");
+
+if (introScreen) {
+
+    // Remove the overlay after its animation.
+
+    introScreen.addEventListener(
+        "animationend",
+        function(event) {
+
+            if (
+                event.target === introScreen &&
+                event.animationName === "introExit"
+            ) {
+                introScreen.remove();
+            }
+
+        }
+    );
+
+    // Additional fallback cleanup.
+
+    setTimeout(function() {
+
+        if (introScreen.isConnected) {
+
+            introScreen.remove();
+
+        }
+
+    }, 3500);
+
+}
+
+</script>
+
+</body>
+</html>
